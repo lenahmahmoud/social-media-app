@@ -1,5 +1,5 @@
 {
-  "name": "task_five",
+  "name": "task_six",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
@@ -15,6 +15,6 @@
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.12.2"
+    "mongoose": "^9.13.1"
   }
 }

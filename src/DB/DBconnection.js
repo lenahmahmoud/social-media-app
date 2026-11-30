@@ -1,14 +1,11 @@
 import mongoose from "mongoose";
 import { MONGO_URI } from "../../config/config.service.js";
-export default async function dbConnection() {
-  try {
-    await mongoose.connect(
-     MONGO_URI,
-    );
 
-    console.log("connected ");
-  } catch (error) {
-    console.log(error);
-    throw error;
+export const dbConnection = async () => {
+  try {
+    await mongoose.connect(MONGO_URI);
+    console.log("mongodb is connected ");
+  } catch (err) {
+    throw new Error(`something is wrong with mongodb :${err}`);
   }
-}
+};

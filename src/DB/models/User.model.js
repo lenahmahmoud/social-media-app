@@ -1,7 +1,6 @@
 import mongoose, { Schema } from "mongoose";
-import { gender_enum } from "../../utils/enums/user.enum.js";
-import { roles_enum } from "../../utils/enums/user.enum.js";
-const userSchema = new Schema(
+import { gender_enum, role_enum } from "../../utils/enums/user.enum.js";
+const UserSchema = new Schema(
   {
     name: {
       type: String,
@@ -26,17 +25,23 @@ const userSchema = new Schema(
     role: {
       type: String,
       required: true,
-      enum: Object.values(roles_enum),
+      enum: Object.values(role_enum),
+      default:"user"
     },
     DOB: Date,
-    confirm: { type: Boolean, default: true },
-    profileImg: String,
+    confirm: {
+      type: Boolean,
+      default: true,
+    },
+    profileImg: {
+      type: String,
+    },
   },
   {
-    timestamps: true,
-    collation: "gdg",
+    timestamps :true,
+    collection: "gdg-users",
   },
 );
 
-export const UserModel =
-  mongoose.models.User || mongoose.model("User", userSchema);
+export const userModel =
+  mongoose.models.User || mongoose.model("User", UserSchema);

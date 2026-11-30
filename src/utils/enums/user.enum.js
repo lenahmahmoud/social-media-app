@@ -3,13 +3,7 @@ export const gender_enum = {
   female: "female",
 };
 
-export const roles_enum = {
-  user: "user",
+export const role_enum = {
   admin: "admin",
-};
-
-export const updateFields_enum = {
-  name: "name",
-  gender: "gender",
-  DOB:"DOB"
+  user: "user",
 };
