@@ -1,4 +1,6 @@
-export default  function  validateRequiredFields  (...rest)  {
+import mongoose from "mongoose";
+
+export const validateRequiredFields = (...rest) => {
   let isEmpty = false;
   rest.forEach((field) => {
     if (!field) {
@@ -6,5 +8,10 @@ export default  function  validateRequiredFields  (...rest)  {
     }
   });
 
-  return isEmpty
+  return isEmpty;
 };
+
+export const validateObjectId =(id)=>{
+  return mongoose.Types.ObjectId.isValid(id)
+
+} 

@@ -1,7 +1,7 @@
 import { userModel } from "../../../DB/models/User.model.js";
 import compareHash from "../../../utils/hash/compareHash.js";
 import generateHash from "../../../utils/hash/generateHash.js";
-import validateRequiredFields from "../../../validation/common.validation.js";
+import {validateRequiredFields} from "../../../validation/common.validation.js";
 import validateProfileUpdate from "../../../validation/profile.validation.js";
 export const getProfile = async (_id) => {
   if (validateRequiredFields(_id)) {

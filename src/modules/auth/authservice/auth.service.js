@@ -3,7 +3,7 @@ import {
   validateSignUp,
   validateLogin,
 } from "../../../validation/auth.validation.js";
-import validateRequiredFields  from "../../../validation/common.validation.js";
+import {validateRequiredFields}  from "../../../validation/common.validation.js";
 import generateHash from "../../../utils/hash/generateHash.js";
 import compareHash from "../../../utils/hash/compareHash.js";
 import generateToken from "../../../utils/security/generateToken.js";

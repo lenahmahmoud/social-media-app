@@ -1,12 +1,14 @@
 import { dbConnection } from "./DB/DBconnection.js";
 import authRouter from "./modules/auth/auth.controller.js";
 import profileRouter from "./modules/profile/profile.controller.js";
+import postsRouter from './modules/posts/posts.controller.js'
 export const bootsrap = async (app, express) => {
   app.use(express.json());
   await dbConnection();
  
   app.use("/auth", authRouter);
   app.use("/profile", profileRouter);
+  app.use("/posts" ,postsRouter)
 
   app.use("/{*any}", (req, res) => {
     res.status(404).json({
