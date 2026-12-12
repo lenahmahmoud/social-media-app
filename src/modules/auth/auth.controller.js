@@ -1,4 +1,9 @@
-import { signUp, logIn } from "./authservice/auth.service.js";
+import {
+  signUp,
+  logIn,
+  resendVerificationEmail,
+  confirmEmail,
+} from "./authservice/auth.service.js";
 import { Router } from "express";
 const router = Router();
 
@@ -17,5 +22,22 @@ router.post("/login", async (req, res) => {
     token,
   });
 });
+router.post("/resend-email", async (req, res) => {
+  const msg = await resendVerificationEmail(req.body);
+
+  return res.status(200).json({
+    message: msg,
+  });
+});
+
+router.patch('/confirm-email',async (req,res)=>{
+
+  await confirmEmail ();
+
+  return res.status(200).json({
+    message:"updated successfulyl "
+  })
+
+})
 
 export default router;

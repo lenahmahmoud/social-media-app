@@ -26,19 +26,16 @@ const UserSchema = new Schema(
       type: String,
       required: true,
       enum: Object.values(role_enum),
-      default:"user"
+      default: "user",
     },
     DOB: Date,
-    confirm: {
-      type: Boolean,
-      default: true,
-    },
+    confirm: Date,
     profileImg: {
       type: String,
     },
   },
   {
-    timestamps :true,
+    timestamps: true,
     collection: "gdg-users",
   },
 );

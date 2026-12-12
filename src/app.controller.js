@@ -2,9 +2,11 @@ import { dbConnection } from "./DB/DBconnection.js";
 import authRouter from "./modules/auth/auth.controller.js";
 import profileRouter from "./modules/profile/profile.controller.js";
 import postsRouter from './modules/posts/posts.controller.js'
+import { redisConnection } from "./DB/redisConnection.js";
 export const bootsrap = async (app, express) => {
   app.use(express.json());
   await dbConnection();
+  await redisConnection()
  
   app.use("/auth", authRouter);
   app.use("/profile", profileRouter);
